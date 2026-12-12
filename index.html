@@ -602,36 +602,391 @@
         font-size: 0.78rem;
         color: var(--pi);
       }
-      .cp {
+      /* robekan kertas */
+      .sw {
+        filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.4));
+        position: relative;
+      }
+      .sc {
+        background-image: repeating-linear-gradient(
+          transparent 0 21px,
+          rgba(90, 20, 36, 0.1) 21px 22px
+        );
+        color: var(--pi);
+        padding: 20px 12px 14px;
+        min-height: 112px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+      .sc small {
+        font-size: 0.66rem;
+        letter-spacing: 0.04em;
+        opacity: 0.7;
+      }
+      .sc .script {
+        font-size: 1.12rem;
+        line-height: 1.2;
+      }
+      .tape {
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        width: 54px;
+        height: 18px;
+        margin-left: -27px;
+        background: rgba(232, 194, 138, 0.75);
+        transform: rotate(-4deg);
+        z-index: 2;
+      }
+      .scg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 14px;
+        width: 100%;
+        padding: 8px 4px;
+      }
+      .scg .sw {
+        cursor: pointer;
+        transition: transform 0.25s;
+      }
+      .scg .sw:nth-child(even) {
+        margin-top: 16px;
+      }
+      .scg .sw:active {
+        transform: scale(0.96) !important;
+      }
+      .scg .sw.rd .sc {
+        opacity: 0.55;
+      }
+      .scg .sw.rd::after {
+        content: "❤";
+        position: absolute;
+        right: 10px;
+        bottom: 6px;
+        color: var(--red);
+        font-size: 1.1rem;
+        z-index: 3;
+      }
+      .ov {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        background: rgba(10, 2, 5, 0.72);
+        backdrop-filter: blur(3px);
+      }
+      .ov.on {
+        display: flex;
+      }
+      .ov .sw {
+        width: 100%;
+        animation: unf 0.5s ease;
+      }
+      @keyframes unf {
+        from {
+          opacity: 0;
+          transform: scale(0.4) rotate(-14deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .ov .sc {
+        background-image: repeating-linear-gradient(
+          transparent 0 29px,
+          rgba(90, 20, 36, 0.13) 29px 30px
+        );
+        padding: 34px 20px 22px;
+        text-align: left;
+        align-items: stretch;
+        justify-content: flex-start;
+        min-height: 280px;
+        gap: 0;
+      }
+      .ov .sc small {
+        font-size: 0.78rem;
+        color: var(--red);
+        opacity: 1;
+        margin-bottom: 6px;
+      }
+      .ov .sc .script {
+        font-size: 1.28rem;
+        line-height: 30px;
+      }
+      .ov .sc .sig {
+        text-align: right;
+        margin-top: 12px;
+      }
+      .ov .sc em {
+        font-style: normal;
+        font-size: 0.68rem;
+        opacity: 0.55;
+        text-align: center;
+        margin-top: 14px;
+      }
+      /* kertas disobek */
+      .trl {
         width: 100%;
         display: flex;
-        gap: 10px;
+        flex-direction: column;
+        gap: 14px;
+        padding: 4px;
+      }
+      .tr {
+        position: relative;
+        cursor: pointer;
+        filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4));
+      }
+      .tr-t {
+        min-height: 78px;
+        padding: 16px 18px;
+        display: flex;
         align-items: center;
+        text-align: left;
+        color: var(--pi);
+        font-family: "Dancing Script", cursive;
+        font-size: 1.2rem;
+        line-height: 1.25;
+      }
+      .tr-h {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #d8be94;
+        color: var(--pi);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        transition:
+          transform 0.8s ease,
+          opacity 0.8s ease;
+      }
+      .tr-h.l {
+        clip-path: polygon(
+          0 0,
+          53% 0,
+          48% 12%,
+          54% 25%,
+          47% 38%,
+          53% 50%,
+          48% 63%,
+          54% 75%,
+          47% 88%,
+          52% 100%,
+          0 100%
+        );
+      }
+      .tr-h.r {
+        clip-path: polygon(
+          52% 0,
+          100% 0,
+          100% 100%,
+          51% 100%,
+          46% 88%,
+          53% 75%,
+          47% 63%,
+          52% 50%,
+          46% 38%,
+          53% 25%,
+          47% 12%
+        );
+      }
+      .tr.torn .tr-h.l {
+        transform: translate(-70px, 14px) rotate(-16deg);
+        opacity: 0;
+      }
+      .tr.torn .tr-h.r {
+        transform: translate(70px, 22px) rotate(13deg);
+        opacity: 0;
+      }
+      /* waktu kita */
+      .tln {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.22rem;
+        line-height: 1.35;
+        color: var(--ink);
+        opacity: 0;
+        animation: in 0.9s ease forwards;
+      }
+      .tbox {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      .tbox div {
+        min-width: 58px;
+        padding: 8px 6px;
+        border: 1px solid rgba(232, 194, 138, 0.45);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .tbox b {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--gold);
+      }
+      .tbox small {
+        font-size: 0.65rem;
+        opacity: 0.75;
+      }
+      /* scrapbook foto */
+      .pgd {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 14px;
+        width: 100%;
+        padding: 10px 4px;
+      }
+      .pgd .sw:nth-child(even) {
+        margin-top: 18px;
+      }
+      .pc {
+        background: var(--paper);
+        padding: 8px 8px 10px;
+        color: var(--pi);
+        cursor: pointer;
+        text-align: center;
+      }
+      .pc img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: #2a0810;
+      }
+      .pc span {
+        display: block;
+        margin-top: 6px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1rem;
+        line-height: 1.1;
+      }
+      .ov .pc {
+        padding: 12px 12px 16px;
+        cursor: default;
+      }
+      .ov .pc img {
+        aspect-ratio: auto;
+        max-height: 56vh;
+        object-fit: contain;
+      }
+      .ov .pc span {
+        font-size: 1.35rem;
+        margin-top: 10px;
+      }
+      /* mobile legends */
+      .mlb {
+        width: 100%;
+        padding: 18px 12px;
+        border-radius: 16px;
+        border: 2px solid var(--gold);
+        background: linear-gradient(160deg, #10204a, #0a0f26);
+        text-align: center;
+        box-shadow: 0 0 24px rgba(232, 194, 138, 0.25);
+      }
+      .mlv {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 2.5rem;
+        letter-spacing: 0.06em;
+        background: linear-gradient(#fff3c4, #e8a93a);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: in 0.6s;
+      }
+      .mlv.d {
+        background: linear-gradient(#e6e6ef, #7a7f99);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      .mlr {
+        font-size: 3.2rem;
+        line-height: 1.1;
+      }
+      .mls {
+        color: var(--gold);
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+      }
+      .kda {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .kda div {
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(232, 194, 138, 0.4);
+        border-radius: 12px;
+        padding: 10px 4px;
+      }
+      .kda b {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+      }
+      .kda small {
+        font-size: 0.64rem;
+        line-height: 1.2;
+        display: block;
+        opacity: 0.85;
+      }
+      .mlp {
         background: var(--paper);
         color: var(--pi);
-        border-radius: 10px;
-        border-left: 8px dotted var(--red);
-        padding: 10px 12px;
+        border-radius: 8px;
+        padding: 18px 16px;
         text-align: left;
-        cursor: pointer;
-        font-size: 0.88rem;
-        font-weight: 500;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.2rem;
+        line-height: 1.45;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        animation: in 0.6s;
       }
-      .cp.used {
-        opacity: 0.45;
-        text-decoration: line-through;
+      /* detektor salting */
+      @keyframes beat {
+        50% {
+          transform: scale(1.22);
+        }
       }
-      .cp.used::after {
-        content: "SUDAH DIPAKAI";
-        margin-left: auto;
-        font-size: 0.6rem;
-        color: var(--red);
-        border: 1px solid var(--red);
-        padding: 2px 5px;
-        border-radius: 4px;
-        transform: rotate(-8deg);
-        text-decoration: none;
+      #hrt {
         display: inline-block;
+        animation: beat 0.83s ease-in-out infinite;
+      }
+      #slb {
+        font-size: 1.05rem;
+        padding: 16px 28px;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+      }
+      /* tic tac toe */
+      #ttg {
+        display: grid;
+        grid-template-columns: repeat(3, 80px);
+        gap: 8px;
+        justify-content: center;
+        margin: 10px 0;
+      }
+      #ttg button {
+        height: 80px;
+        padding: 0;
+        margin: 0;
+        font-size: 2.2rem;
       }
       #mus {
         position: fixed;
@@ -901,20 +1256,41 @@
         <p id="cdt" style="color: var(--gold); min-height: 44px"></p>
       </div>
 
-      <!-- KUIS -->
+      <!-- ROBEKAN KERTAS -->
       <div class="slide" id="sl3">
-        <h2>Kuis Cinta</h2>
-        <div id="qz" style="width: 100%"></div>
+        <h2>Robekan Kertas dari Aku ✉</h2>
+        <p>
+          Aku sobekin kertas, isinya kata-kata buat kamu. Buka sesuai suasana
+          hatimu ya cinta. Kebuka: <b id="scn">0</b>/<b id="sct">0</b>
+        </p>
+        <div class="scg" id="scg"></div>
       </div>
 
-      <!-- SCAN KEGANTENGAN -->
+      <!-- MOBILE LEGENDS -->
       <div class="slide" id="sl4">
-        <h2>Alat Pengukur Kegantengan</h2>
-        <p>Teknologi canggih dari laboratorium cintaku</p>
-        <div class="hero" style="font-size: 4rem">😎</div>
-        <div class="pg"><i id="gp"></i></div>
-        <p id="gt" style="color: var(--gold); min-height: 70px"></p>
-        <button id="gb" onclick="scanG()">Mulai scan</button>
+        <h2>Rank Checker Mobile Legends ⚔️</h2>
+        <p>Alat canggih dari laboratorium cintaku, kini versi Land of Dawn</p>
+        <div id="ml" style="width: 100%"></div>
+      </div>
+
+      <!-- TIC TAC TOE -->
+      <div class="slide" id="slwy">
+        <h2>Tic Tac Toe ❌⭕</h2>
+        <div id="wyb" style="width: 100%"></div>
+      </div>
+
+      <!-- DETEKTOR SALTING -->
+      <div class="slide" id="slsl">
+        <h2>Detektor Salting 💓</h2>
+        <p>Tahan tombolnya terus. Alat ini baca detak jantung kamu.</p>
+        <div class="mlb">
+          <div class="mlr" id="hrt">🫀</div>
+          <div class="mlv" id="bpm" style="font-size: 2.2rem">72</div>
+          <p class="mls">BPM</p>
+          <div id="sll" style="display: flex; flex-direction: column; gap: 10px; min-height: 120px"></div>
+          <p id="slr" style="color: var(--gold); font-weight: 500; margin-top: 8px"></p>
+        </div>
+        <button id="slb" oncontextmenu="return false" onpointerdown="saltHold(1)" onpointerup="saltHold(0)" onpointerleave="saltHold(0)" onpointercancel="saltHold(0)">Tahan di sini 👆</button>
       </div>
 
       <!-- TANGKAP HATI -->
@@ -998,30 +1374,18 @@
         </div>
       </div>
 
-      <!-- RODA HADIAH -->
+      <!-- WAKTU KITA -->
       <div class="slide" id="sl8">
-        <h2>Ramalan Untuk Kamu</h2>
-        <p>Putar dan lihat ramalan dariku!</p>
-        <div style="position: relative; flex: none">
-          <div
-            style="
-              position: absolute;
-              left: 50%;
-              top: -10px;
-              margin-left: -12px;
-              border: 12px solid transparent;
-              border-top: 22px solid var(--rose);
-              border-bottom: 0;
-              z-index: 2;
-            "
-          ></div>
-          <div class="wheel" id="wh"></div>
+        <h2>Sudah Sejauh Ini</h2>
+        <p>Sejak 23 Januari 2025</p>
+        <div class="big" id="td">0</div>
+        <p style="margin-top: -8px">hari kita jalan bareng</p>
+        <div class="tbox">
+          <div><b id="th">0</b><small>jam</small></div>
+          <div><b id="tm">0</b><small>menit</small></div>
+          <div><b id="ts">0</b><small>detik</small></div>
         </div>
-        <button onclick="spin()">Putar</button>
-        <p
-          id="wr"
-          style="color: var(--gold); font-weight: 500; min-height: 24px"
-        ></p>
+        <div id="tl" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px"></div>
       </div>
 
       <!-- CARI KATA -->
@@ -1041,7 +1405,7 @@
           <p>Dengan ini dinyatakan bahwa</p>
           <div class="nmx nm">dia</div>
           <p>
-            adalah pacar paling ganteng, paling sabar, dan paling ngangenin
+            adalah pacar aku yang ganteng, tukang marah marah, suka ngeselin tapi aku sayang banget, dan paling ngangenin
             se-Indonesia Raya (dan sekitarnya).
           </p>
           <p style="margin-top: 8px"><b id="cd">21 Desember 2026</b></p>
@@ -1067,14 +1431,11 @@
         </div>
       </div>
 
-      <!-- KUPON -->
+      <!-- SOBEK KERTAS -->
       <div class="slide" id="sl12">
-        <h2>Kupon Hadiah</h2>
-        <p>Tap kupon untuk memakainya. Berlaku sekali, tanpa tawar-menawar</p>
-        <div
-          id="kp"
-          style="width: 100%; display: flex; flex-direction: column; gap: 8px"
-        ></div>
+        <h2>Sobek Satu-satu ✂️</h2>
+        <p>Tap kertasnya buat disobek, ada tulisan aku di baliknya (<b id="tc">0</b>/<b id="tt">0</b>)</p>
+        <div class="trl" id="tp"></div>
       </div>
 
       <!-- LAGU -->
@@ -1084,17 +1445,15 @@
         <div class="script" id="sn">Belum ada lagu</div>
         <input type="range" id="sk" value="0" min="0" max="100" />
         <button id="pp" onclick="playBtn()">▶ Putar</button>
+        <div id="sls" style="display:flex;flex-direction:column;gap:6px;width:100%"></div>
         <p id="sm" style="opacity: 0.7; font-size: 0.8rem"></p>
       </div>
 
       <!-- FOTO -->
       <div class="slide" id="sl14">
-        <h2>foto foto kamu hehe 📸</h2>
-        <div id="pg" style="width: 100%"></div>
-        <div class="row">
-          <button class="g" onclick="pnav(-1)">◀</button
-          ><button class="g" onclick="pnav(1)">▶</button>
-        </div>
+        <h2>Koleksi 📸</h2>
+        <p>Tap fotonya biar kelihatan besar</p>
+        <div class="pgd" id="pg"></div>
       </div>
 
       <!-- KATA UNTUKKU -->
@@ -1114,6 +1473,8 @@
         </div>
         <div class="notes" id="notes"></div>
       </div>
+
+      <div class="ov" id="ov" onclick="closeScrap()"><div class="sw" id="bs"></div></div>
 
       <div class="nav">
         <button class="g" onclick="go(-1)">◀ Kembali</button
@@ -1142,6 +1503,12 @@
         spider: "",
         song: "lagu ucu.mp3",
         songName: "Ada Selamanya",
+        /* 3 lagu favorit: ganti judul & nama file mp3-nya */
+        songs: [
+          ["Ada Selamanya", "lagu ucu.mp3"],
+          ["Penyangkalan", "Penyangkalan.mp3"],
+          ["Museum Duka", "Museum Duka.mp3"],
+        ],
         photos: [
           "foto1.jpeg",
           "foto2.jpeg",
@@ -1160,57 +1527,50 @@
       };
       var C = {};
       var DL =
-        "Cinta, selamat ulang tahun{a} ya. Panjang Umur sehat selalu cintaa, semoga apa yang kamu selalu doakan tercapai ya cintaa. Makasi ya cintaa udah selalu mau sama aku terus jangan pernah hilang rasa ke aku ya, kita buktiin 77% hubungan kita ya hehe. Semoga hal hal baik datang ke kamu selalu ya. Aku sayang kamu cintaa, kamu juga sayang aku kan cintaa? satu lagi jangan suka buang buang uang 😤";
+        "Cinta, selamat ulang tahun{a} ya. Panjang Umur sehat selalu cintaa, semoga apa yang kamu selalu doakan tercapai ya cintaa. Makasi ya cintaa udah selalu mau sama aku terus, maaf aku selalu jadi orang yang suka maksa kamu, kita buktiin 77% hubungan kita ya hehe, tapi kayanya kamu ga akan pernah suka aku lagi hihi. Semoga hal hal baik datang ke kamu selalu ya. Aku sayang kamu cintaa, aku harap kamu ga suka marah marah lagi ya ke aku, satu lagi jangan suka buang buang uang 😤";
       var DW = [
         "Semoga panjang umur dan selalu sehat, Cintaaku ❤",
         "Semoga semua mimpi kamu pelan-pelan jadi nyata ya",
-        "Semoga rezeki kamu selalu lancar dan hatimu selalu tenang",
+        "Semoga rezeki kamu selalu lancar dan hati kamu selalu tenang",
         "Makasi ya cintaa udah mau sama aku terus sampe sekarang",
         "Kamu tu bukan cuma spesial, tapi juga satu-satunya",
         "Semoga setelah ini lebih banyak seneng ya cinta daripada lelah",
         "Apa pun yang terjadi, jangan malu atau ragu buat cerita ke aku ya cinta",
         "Semoga kamu selalu dikelilingi orang-orang yang tulus",
-        "jangan pernah hilang rasa ke aku ya cinta, jangan tinggalin aku juga ya",
+        "jangan tinggalin aku juga ya cintaa",
         "love u cintaa ku, sayang aku terus yaa, sekali lagi selamat ulang tahun cintaa kuu",
       ];
-      var Q = [
-        [
-          "Siapa yang paling sering ketiduran padahal lagi ngobrol?",
-          ["Kamu sih pasti", "Aku (kadang doang)", "Sama-sama tukang tidur"],
-          "kamu sih cinta, rekor ketiduran paling cepet masih dipegang kamu",
-        ],
-        [
-          "Di ulang tahun kali ini, kamu resmi makin...",
-          [
-            "Tua (eh, emang tua hehe)",
-            "Ganteng di kamera",
-            "Sabar ngadepin aku",
-          ],
-          "Selamat bertambah umur cinta ku yang udah tua ini, semoga kamu tetap bisa sama aku terus",
-        ],
-        [
-          "Hal apa yang paling kamu Suka lakuin Kalau Lagi Gabut?",
-          ["Main Judol", "Main Ml", "Nonton Melolo ga ingat waktu"],
-          "Semua nya bikin kamu ga ingat Kalau kamu tu ada aku 😠",
-        ],
-        [
-          "Hadiah terbaik dariku?",
-          ["Adalah Pokok nya", "Uang", "Barang"],
-          "GA ADA MWEHEHEHEHE, aku kan tak pernah kasi kamu apa apa ya huhu",
-        ],
-        [
-          "Kita nanti bakalllllllllll...",
-          ["Bareng terus", "Bareng terus banget", "Selamanya"],
-          "Aamiin, aku catat ya cintaa",
-        ],
+      /* ===== ISI ROBEKAN KERTAS (ganti bebas) =====
+         {n} = nama dia, {m} = namamu, {a} = umur */
+      var SCRAPS = [
+        ["Baca pas kamu capek", "Cinta, kalau hari ini rasanya berat, taruh dulu semuanya ya. Kamu gak harus kuat terus. Ada aku yang siap dengerin, walaupun kadang aku selalu nyebelin menurut kamu hihi."],
+        ["Baca pas kamu kesel sama aku", "Hehe, pasti aku nyebelin ya. Maaf ya cinta. Kesel boleh, ninggalin jangan ya. Nanti kita ngomong baik-baik, ya."],
+        ["Baca pas kamu ngerasa sendirian", "Kamu gak sendirian, {n}. Kita ngeliat langit yang sama, cuma beda tempat. Hatiku di sebelah kamu terus kok."],
+        ["Baca pas kamu mau boros 😤", "STOP. Taruh dulu hapenya. Uangnya mending ditabung. Aku cerewet gini karena sayang, bukan karena nyebelin."],
+        ["Baca pas kamu ragu sama diri kamu", "Kamu itu jauh lebih keren dari yang kamu kira. Aku liat kok usaha kamu, walaupun gak semua orang liat. Aku bangga banget sama kamu."],
+        ["Baca pas kamu kangen aku", "Samaaa, aku juga kangen. Tinggal chat aja ya, gausah gengsi. Aku gak bakal bilang 'tumben', mungkin 😝"],
+        ["Baca pas umurmu nambah", "Selamat ulang tahun{a} ya cintaa. Makin tua makin ganteng, tapi tetep bocah di mata aku hehe. Panjang umur, sehat terus, sama aku terus."]
       ];
-      var COUPONS = [
-        "Kartu Bebas Larangan (lakuin apa aja yang kamu mau) *note ga boleh main sama cewe!*",
-        "Izin 'Me Time' Seharian (bebas slowresp tanpa perlu jelasin)",
-        "Kartu Skip Topik (kalau lagi males bahas sesuatu, langsung ganti)",
-        "Izin Tidur Duluan Kapan Aja (no drama, no overthinking)",
-        "Free Time Tanpa Gangguan (silakan sibuk sama dunia kamu sehari)",
-        "Mode Hening: Bebas gak banyak ngomong pas lagi capek",
+      var STRIPS = [
+        "Kamu tu rumah buat aku cinta, tempat paling nyaman buat pulang, tempat ngadu kalau lagi kesel.",
+        "Hal favorit aku: ngeliat kamu ketawa sampai matanya hilang.",
+        "Janji aku: aku bakal dengerin cerita kamu, bahkan yang gak penting sekalipun.",
+        "Makasih udah sabar ngadepin aku selama ini, maaf ya aku selalu buat kamu marah.",
+        "Aku gak minta kamu sempurna. Cukup tetap sama aku.",
+        "Peraturan resmi: dilarang deket-deket cewek lain 😠 (sobekan ini sah menurut hukum cinta)",
+        "Terakhir: kamu itu satu-satunya, jangan pernah lupa. Aku sayang kamu 🤍"
+      ];
+      /* ===== ISI "SUDAH SEJAUH INI" & CAPTION FOTO (ganti bebas) ===== */
+      var START = new Date(2025, 0, 23); /* tanggal jadian */
+      var TL = [
+        "Dari hari pertama sampai sekarang, aku gak pernah nyesel milih kamu.",
+        "Aku tau gak semua harinya mudah, dan aku juga banyak salahnya.",
+        "Tapi dari semua hari itu, kamu tetap orang yang paling pengen aku temenin.",
+        "Apa pun keputusan kamu nanti, aku cuma mau kamu tau ini tulus dari hati aku."
+      ];
+      var PCAP = [
+        "yang ini waktu awal kenal", "ini lucu senyumnya", "favoritku", "kamu lagi seneng",
+        "yang ini lucu banget", "aku suka yang ini", "satu lagi buat kenangan"
       ];
       var NOMSG = [
         "Tuh kan dipencet ",
@@ -1220,12 +1580,12 @@
         "Oke, sekali lagi aja ya, terakhir!",
         "Yaudah deh, kamu menang. Aku sayang kamu lopyu",
       ];
-      var GMSG = [
-        [0, "Menyalakan alat... "],
-        [20, "Mengukur tingkat ganteng... "],
-        [45, "Menghitung jumlah senyum yang bikin meleleh... "],
-        [70, "Hasil terlalu tinggi, alat mulai berasap "],
-        [92, "Peringatan: kegantengan melebihi batas!"],
+      var MLMSG = [
+        [0, "Menghubungkan ke server Mobile Legends... "],
+        [20, "Mengintip riwayat match kamu... "],
+        [45, "Menghitung berapa kali kamu dikatain noob sama temen satu tim... "],
+        [70, "Mendeteksi hero yang selalu kamu pick pas lagi gabut... "],
+        [92, "Hasil scan keluar, tapi alatnya ketawa dulu... "],
       ];
 
       var qi = 0,
@@ -1295,23 +1655,22 @@
         slcal: calInit,
         slgame: gameInit,
         sl2: candleInit,
-        sl3: function () {
-          qi = 0;
-          qshow();
-        },
-        sl4: gReset,
+        sl3: scrapInit,
+        sl4: mlInit,
+        slwy: tttInit,
+        slsl: saltInit,
         sl5: catchInit,
         sl6: memInit,
         sl7: nReset,
-        sl8: wheelInit,
+        sl8: timeInit,
         sl9: puzzle,
         sl11: function () {
           wi = -1;
           nextWish();
         },
-        sl12: coupInit,
+        sl12: tearInit,
         sl13: songInit,
-        sl14: pshow,
+        sl14: photoInit,
         sl15: renderGb,
       };
       function go(n) {
@@ -1319,6 +1678,9 @@
         clearInterval(ct);
         clearInterval(gi);
         clearInterval(wk);
+        closeScrap();
+        clearInterval(tmI);
+        clearInterval(bh);
         S[cur].classList.remove("on");
         cur = Math.max(0, Math.min(S.length - 1, cur + n));
         S[cur].classList.add("on");
@@ -1629,97 +1991,246 @@
         }
       }
 
-      /* ===== kuis ===== */
-      var dc = 0,
-        DM = [
-          "Eh, kok kabur? 😆",
-          "Salah pencet! 🤭",
-          "Tombolnya malu 🙈",
-          "Udah, pilih yang kiri aja 😝",
-        ];
-      function dodgeQ() {
-        $("qz").innerHTML =
-          '<p style="font-size:1.05rem">Pertanyaan terakhir: siapa cowok paling ganteng sedunia?</p><div class="row" style="margin-top:16px"><button onclick="dy()">Pacar aku dung</button><button id="run" onmouseover="dg()" ontouchstart="dg(event)" onclick="dg()">Orang lain </button></div><p id="qr" style="margin-top:18px;color:var(--gold);min-height:24px"></p>';
+      /* ===== robekan kertas ===== */
+      function fill(t) {
+        return t
+          .replace(/\{n\}/g, C.him)
+          .replace(/\{m\}/g, C.me)
+          .replace(/\{a\}/g, C.age ? " ke-" + C.age : "");
       }
-      function dg(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        var b = $("run");
-        b.style.position = "relative";
-        b.style.left = Math.random() * 120 - 60 + "px";
-        b.style.top = Math.random() * 60 - 30 + "px";
-        $("qr").textContent = DM[dc++ % 4];
+      function torn(n, ax, ay) {
+        var p = [], i;
+        var r = function (a) {
+          return (Math.random() * a).toFixed(1);
+        };
+        for (i = 0; i <= n; i++) p.push(((i / n) * 100).toFixed(1) + "% " + r(ay) + "%");
+        for (i = 1; i <= n; i++) p.push(100 - r(ax) + "% " + ((i / n) * 100).toFixed(1) + "%");
+        for (i = n - 1; i >= 0; i--) p.push(((i / n) * 100).toFixed(1) + "% " + (100 - r(ay)) + "%");
+        for (i = n - 1; i > 0; i--) p.push(r(ax) + "% " + ((i / n) * 100).toFixed(1) + "%");
+        return "polygon(" + p.join(",") + ")";
       }
-      function dy() {
-        qi++;
+      var TINT = ["#f7ead7", "#f3e2c4", "#fbefef", "#ecf1e3", "#efe6d2", "#f6e8e0"];
+      var scrRead = {};
+      function mkScrap(tint, ax, ay) {
+        var w = document.createElement("div");
+        w.className = "sw";
+        var t = document.createElement("i");
+        t.className = "tape";
+        var c = document.createElement("div");
+        c.className = "sc";
+        c.style.backgroundColor = tint;
+        c.style.clipPath = torn(16, ax, ay);
+        w.appendChild(t);
+        w.appendChild(c);
+        return [w, c];
+      }
+      function scrapInit() {
+        var g = $("scg");
+        g.innerHTML = "";
+        $("sct").textContent = SCRAPS.length;
+        SCRAPS.forEach(function (d, i) {
+          var m = mkScrap(TINT[i % TINT.length], 4, 5),
+            w = m[0],
+            c = m[1];
+          w.style.transform = "rotate(" + (Math.random() * 8 - 4).toFixed(1) + "deg)";
+          if (scrRead[i]) w.classList.add("rd");
+          var a = document.createElement("small");
+          a.textContent = "✂ robekan " + (i + 1);
+          var b = document.createElement("div");
+          b.className = "script";
+          b.textContent = d[0];
+          c.appendChild(a);
+          c.appendChild(b);
+          w.onclick = function () {
+            openScrap(i);
+            scrRead[i] = 1;
+            w.classList.add("rd");
+            var n = 0;
+            for (var k in scrRead) n++;
+            $("scn").textContent = n;
+          };
+          g.appendChild(w);
+        });
+        var n = 0;
+        for (var k in scrRead) n++;
+        $("scn").textContent = n;
+      }
+      function openScrap(i) {
+        var d = SCRAPS[i],
+          m = mkScrap(TINT[i % TINT.length], 2.5, 3),
+          c = m[1],
+          bs = $("bs");
+        var a = document.createElement("small");
+        a.textContent = d[0] + "…";
+        var b = document.createElement("div");
+        b.className = "script";
+        b.textContent = fill(d[1]);
+        var sg = document.createElement("div");
+        sg.className = "script sig";
+        sg.textContent = "— " + C.me;
+        var e = document.createElement("em");
+        e.textContent = "tap di mana saja untuk menutup";
+        c.appendChild(a);
+        c.appendChild(b);
+        c.appendChild(sg);
+        c.appendChild(e);
+        bs.replaceWith(m[0]);
+        m[0].id = "bs";
+        $("ov").classList.add("on");
         burst();
-        qshow();
       }
-      function qshow() {
-        var q = Q[qi],
-          b = $("qz");
-        if (qi == Q.length) {
-          dodgeQ();
-          return;
-        }
-        if (!q) {
-          b.innerHTML =
-            '<div class="big">100%</div><p>Love meter penuh. Kamu lulus dengan nilai sempurna 💘</p>';
-          burst();
-          return;
-        }
-        b.innerHTML =
-          '<p style="font-size:1.05rem;margin-bottom:6px">' +
-          (qi + 1) +
-          "/" +
-          Q.length +
-          " · " +
-          q[0] +
-          "</p>" +
-          q[1]
-            .map(function (o) {
-              return '<button class="opt" onclick="qa()">' + o + "</button>";
-            })
-            .join("") +
-          '<p id="qr" style="margin-top:14px;color:var(--gold);min-height:24px"></p>';
-      }
-      function qa() {
-        $("qr").textContent = Q[qi][2];
-        fly(innerWidth / 2, innerHeight / 2, 0, -200, 34, 1.6, 1);
-        qi++;
-        setTimeout(qshow, 4500);
+      function closeScrap() {
+        $("ov").classList.remove("on");
       }
 
-      /* ===== alat pengukur kegantengan ===== */
-      var gi = null,
-        gp = 0;
-      function gReset() {
+      /* ===== mobile legends ===== */
+      var gi = null;
+      function mlInit() {
         clearInterval(gi);
-        gp = 0;
-        $("gp").style.width = "0";
-        $("gt").textContent = "";
-        $("gb").style.display = "";
-      }
-      function scanG() {
-        $("gb").style.display = "none";
-        gp = 0;
-        var m = 0;
+        var b = $("ml"),
+          gp = 0,
+          m = 0;
+        b.innerHTML =
+          '<div class="mlb"><div class="mlr">⚔️</div><div class="pg" style="margin:10px 0"><i id="gp"></i></div><p id="gt" style="color:var(--gold);min-height:48px"></p></div>';
         gi = setInterval(function () {
           gp += 1.5;
           $("gp").style.width = Math.min(gp, 100) + "%";
-          for (var i = m; i < GMSG.length; i++)
-            if (gp >= GMSG[i][0]) {
-              $("gt").textContent = GMSG[i][1];
+          for (var i = m; i < MLMSG.length; i++)
+            if (gp >= MLMSG[i][0]) {
+              $("gt").textContent = MLMSG[i][1];
               m = i + 1;
             }
           if (gp >= 100) {
             clearInterval(gi);
-            $("gt").innerHTML =
-              "HASIL: <b>1000 / 10</b><br>Alat rusak karena kegantengan berlebih. Mohon jangan scan lagi.";
-            $("gb").style.display = "";
-            $("gb").textContent = "Scan ulang";
-            burst();
+            mlAsk();
           }
         }, 90);
+      }
+      function mlAsk() {
+        $("ml").innerHTML =
+          '<div class="mlb"><div class="mlr">🎮</div><p class="mls">PERTANYAAN PENENTU</p><p style="font-size:1.05rem;margin-bottom:14px">Server butuh konfirmasi: kamu udah <b style="color:var(--gold)">Immortal</b> belum? Jawab jujur, server tau kok.</p><div class="row"><button onclick="mlRes(1)">Udah dong 😎</button><button class="g" onclick="mlRes(0)">Belum 😭</button></div></div>';
+      }
+      function mlRes(y) {
+        var h = y
+          ? '<div class="mlr">👑</div><div class="mlv">VICTORY</div><p class="mls">MYTHICAL IMMORTAL</p><p>Wihh, udah Immortal! Pacarku ternyata pro player beneran. Server bergetar, musuh nangis di base. Hadiah dariku: skin spesial <b>Pacar Kesayangan Edition</b>, aktif selamanya dan gak bisa di-refund 😎 Tapi inget ya, jago di game itu bagus, jago nyisihin waktu buat aku itu lebih bagus 😝</p>'
+          : '<div class="mlr">🪦</div><div class="mlv d">DEFEAT</div><p class="mls">RANK: MASIH NGEKOS</p><p>Belum Immortal?? Hahaha. Itu bukan push rank, itu liburan di Land of Dawn. Jam mainnya udah segunung, rank-nya masih parkir di tempat yang sama. Kayaknya yang naik cuma tekanan darah temen satu timmu 🤭 Tapi tenang, di hatiku kamu tetep MVP kok.</p>';
+        $("ml").innerHTML = '<div class="mlb">' + h + "</div>";
+        if (y) burst();
+      }
+
+      /* ===== tic tac toe (dia ❤, lawan 🕷️) ===== */
+      var TW = ["012", "345", "678", "036", "147", "258", "048", "246"];
+      var tb, tdone, tbusy, trun = 0;
+      function tttInit() {
+        trun++;
+        tb = ["", "", "", "", "", "", "", "", ""];
+        tdone = tbusy = false;
+        $("wyb").innerHTML =
+          '<div id="ttg">' +
+          tb.map(function (x, i) {
+            return '<button onclick="tttPlay(' + i + ')"></button>';
+          }).join("") +
+          '</div><div id="ttr" style="font-size:1.8rem;color:var(--gold);min-height:80px"></div><button onclick="tttInit()">Main lagi</button>';
+      }
+      function tttWin(m) {
+        return TW.some(function (l) {
+          return l.split("").every(function (i) {
+            return tb[i] === m;
+          });
+        });
+      }
+      function tttPut(i, m) {
+        tb[i] = m;
+        $("ttg").children[i].textContent = m;
+        var r = tttWin(m) ? (m === "❤" ? "🥳 Hebat!" : "🤪 Belajar lagi ya") : tb.indexOf("") < 0 ? "🤝 Seri, coba lagi" : "";
+        if (!r) return;
+        tdone = true;
+        $("ttr").textContent = r;
+        if (r !== "🥳 Hebat!") return;
+        burst();
+        $("ttr").innerHTML = r + '<br><button onclick="tttGift(this)">🎁 Buka hadiah</button>';
+      }
+      var GIFT = ["Aku Isiin WDP 1 minggu dulu ya hehehe🤗"];
+      function tttGift(b) {
+        b.outerHTML = "<div>" + GIFT[Math.floor(Math.random() * GIFT.length)] + "</div>";
+      }
+      function tttPlay(i) {
+        if (tdone || tbusy || tb[i]) return;
+        tttPut(i, "❤");
+        if (tdone) return;
+        tbusy = true;
+        var run = trun;
+        setTimeout(function () {
+          if (run !== trun) return;
+          var free = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(function (k) {
+            return !tb[k];
+          });
+          function finds(m) {
+            return free.filter(function (k) {
+              tb[k] = m;
+              var w = tttWin(m);
+              tb[k] = "";
+              return w;
+            })[0];
+          }
+          var k = finds("🕷️");
+          /* cuma kadang-kadang ngeblok, biar dia bisa menang */
+          if (k === undefined && Math.random() < 0.6) k = finds("❤");
+          if (k === undefined) k = free[Math.floor(Math.random() * free.length)];
+          tbusy = false;
+          tttPut(k, "🕷️");
+        }, 450);
+      }
+
+      /* ===== detektor salting ===== */
+      var SALT = [
+        [80, "Kamu ganteng, tapi bukan itu yang paling aku suka."],
+        [92, "Aku suka cara kamu ketawa sampai matanya ilang."],
+        [104, "Aku suka kamu yang kalem yang kalau ngomong ke aku suara nya lembut banget, kangen banget deh suara lembut kamu"],
+        [116, "Mulut kamu toxic pas main, jujur nyeremin"],
+        [128, "Intinya: aku suka kamu versi lengkap, termasuk yang ngeselin 😝"]
+      ];
+      var bp = 72, bh = null, sdone = false, sn = 0, sh = 0;
+      function saltInit() {
+        clearInterval(bh);
+        bp = 72;
+        sdone = false;
+        sn = 0;
+        sh = 0;
+        $("sll").innerHTML = "";
+        $("slr").textContent = "";
+        $("slb").style.display = "";
+        saltDraw();
+      }
+      function saltDraw() {
+        $("bpm").textContent = Math.round(bp);
+        $("hrt").style.animationDuration = (60 / bp).toFixed(2) + "s";
+      }
+      function saltHold(on) {
+        if (sdone) return;
+        sh = on;
+        if (bh) return;
+        bh = setInterval(function () {
+          bp = Math.max(72, bp + (sh ? 1.1 : -0.7));
+          saltDraw();
+          while (sn < SALT.length && bp >= SALT[sn][0]) {
+            var d = document.createElement("div");
+            d.className = "tln";
+            d.style.animationDelay = "0s";
+            d.textContent = fill(SALT[sn][1]);
+            $("sll").appendChild(d);
+            sn++;
+          }
+          if (bp >= 132) {
+            sdone = true;
+            clearInterval(bh);
+            bh = null;
+            $("slb").style.display = "none";
+            $("slr").innerHTML =
+              "TERDETEKSI: KAMU BIASA AJA YA 🥰 (99,9%)<br><span style='font-weight:400;font-size:.85rem'>Aku gak maksa kamu apa-apa. Aku cuma mau kamu tau ini jujur dari aku.</span>";
+            burst();
+          }
+        }, 60);
       }
 
       /* ===== cari kata ===== */
@@ -1969,42 +2480,29 @@
         if (nc >= NOMSG.length) burst();
       }
 
-      /* ===== roda hadiah ===== */
-      var PZ = [
-          "Aura makin bersinar, tapi tetap tukang ngantuk",
-          "Rezeki lancar jaya, siap-siap jadi donatur tetap",
-          "Daya tarik naik 200%, hati-hati banyak yang naksir",
-          "Sinyal & mood stabil sepanjangan tahun ini",
-          "Tahun ini bakal ada pertemuan tak terduga (sama aku) mwehehehe",
-          "Level sabar & dewasa resmi naik ke tingkat dewa",
-        ],
-        EM = ["🥱", "💸", "😠", "🥳", "😘", "👑"],
-        rot = 0,
-        spun = false;
-      function wheelInit() {
-        var w = $("wh");
-        if (w.children.length) return;
-        EM.forEach(function (e, i) {
-          var s = document.createElement("span");
-          s.textContent = e;
-          s.style.transform =
-            "rotate(" + (i * 60 + 30) + "deg) translateY(-85px)";
-          w.appendChild(s);
-        });
+      /* ===== waktu kita ===== */
+      var tmI = null;
+      function tick() {
+        var d = Math.max(0, Date.now() - START.getTime()),
+          S2 = Math.floor(d / 1000);
+        $("td").textContent = Math.floor(S2 / 86400);
+        $("th").textContent = Math.floor((S2 % 86400) / 3600);
+        $("tm").textContent = Math.floor((S2 % 3600) / 60);
+        $("ts").textContent = S2 % 60;
       }
-      function spin() {
-        if (spun) return;
-        spun = true;
-        var i = Math.floor(Math.random() * 6),
-          c = i * 60 + 30;
-        rot += 1800 + ((360 - c - (rot % 360) + 720) % 360);
-        $("wh").style.transform = "rotate(" + rot + "deg)";
-        $("wr").textContent = "";
-        setTimeout(function () {
-          $("wr").textContent = "Hadiahmu: " + PZ[i];
-          burst();
-          spun = false;
-        }, 4100);
+      function timeInit() {
+        clearInterval(tmI);
+        tick();
+        tmI = setInterval(tick, 1000);
+        var l = $("tl");
+        l.innerHTML = "";
+        TL.forEach(function (t, i) {
+          var d = document.createElement("div");
+          d.className = "tln";
+          d.style.animationDelay = 0.8 + i * 1.6 + "s";
+          d.textContent = fill(t);
+          l.appendChild(d);
+        });
       }
 
       /* ===== ucapan ===== */
@@ -2014,18 +2512,40 @@
         $("wc").textContent = wi + 1 + "/" + C.wishes.length;
       }
 
-      /* ===== kupon ===== */
-      function coupInit() {
-        var k = $("kp");
+      /* ===== kertas disobek ===== */
+      var trN = 0;
+      function tearInit() {
+        var k = $("tp");
         if (k.children.length) return;
-        COUPONS.forEach(function (t) {
+        $("tt").textContent = STRIPS.length;
+        STRIPS.forEach(function (t, i) {
           var d = document.createElement("div");
-          d.className = "cp";
-          d.textContent = t;
+          d.className = "tr";
+          d.style.transform = "rotate(" + (Math.random() * 3 - 1.5).toFixed(1) + "deg)";
+          var x = document.createElement("div");
+          x.className = "tr-t";
+          x.style.background = TINT[i % TINT.length];
+          x.textContent = fill(t);
+          var cp = torn(18, 1.2, 8);
+          d.style.setProperty("--cp", cp);
+          x.style.clipPath = cp;
+          d.appendChild(x);
+          ["l", "r"].forEach(function (side) {
+            var h = document.createElement("div");
+            h.className = "tr-h " + side;
+            h.textContent = "✂ sobek aku ✂";
+            d.appendChild(h);
+          });
           d.onclick = function () {
-            if (d.classList.contains("used")) return;
-            d.classList.add("used");
+            if (d.classList.contains("torn")) return;
+            d.classList.add("torn");
+            $("tc").textContent = ++trN;
             burst();
+            setTimeout(function () {
+              d.querySelectorAll(".tr-h").forEach(function (h) {
+                h.style.display = "none";
+              });
+            }, 900);
           };
           k.appendChild(d);
         });
@@ -2049,16 +2569,27 @@
       $("sk").oninput = function () {
         if (au.duration) au.currentTime = ($("sk").value / 100) * au.duration;
       };
+      var si = 0;
+      function songPick(i) {
+        si = i;
+        au.src = CFG.songs[i][1];
+        songInit();
+        au.play().catch(function () {});
+      }
+      au.onended = function () {
+        songPick((si + 1) % CFG.songs.length);
+      };
+      au.onerror = function () {
+        $("sm").textContent = "File " + CFG.songs[si][1] + " belum ada di folder.";
+      };
       function songInit() {
         if (C.spider) $("vl").style.backgroundImage = "url('" + C.spider + "')";
-        if (C.song) {
-          if (!au.src || au.src.indexOf(encodeURI(C.song)) < 0) au.src = C.song;
-          $("sn").textContent = C.songName || "Lagu kita";
-          $("sm").textContent = "Dengarkan, ini lagu favorit kamu 🎧";
-        } else {
-          $("sn").textContent = "Belum ada lagu";
-          $("sm").textContent = "";
-        }
+        if (!au.getAttribute("src")) au.src = CFG.songs[si][1];
+        $("sn").textContent = CFG.songs[si][0];
+        $("sm").textContent = "Pilih lagunya 🎧";
+        $("sls").innerHTML = CFG.songs.map(function (x, i) {
+          return '<button class="' + (i === si ? "" : "g") + '" onclick="songPick(' + i + ')">' + (i === si ? "♪ " : "") + x[0] + "</button>";
+        }).join("");
       }
       function playBtn() {
         if (!C.song) return;
@@ -2067,30 +2598,47 @@
       }
 
       /* ===== foto ===== */
-      function pshow() {
+      function mkPhoto(i, big) {
+        var m = mkScrap("transparent", 0, 0),
+          w = m[0],
+          c = m[1];
+        c.style.clipPath = "none";
+        c.style.background = "none";
+        c.style.padding = "0";
+        c.style.minHeight = "0";
+        var f = document.createElement("div");
+        f.className = "pc";
+        var im = document.createElement("img");
+        im.alt = "Foto";
+        im.src = C.photos[i];
+        var sp = document.createElement("span");
+        sp.textContent = PCAP[i % PCAP.length] || "";
+        f.appendChild(im);
+        f.appendChild(sp);
+        c.appendChild(f);
+        return w;
+      }
+      function photoInit() {
         var g = $("pg");
         g.textContent = "";
         if (!C.photos.length) {
-          g.innerHTML =
-            '<div class="ph">📷<br><small style="font-size:.8rem">Foto kenangan akan muncul di sini.</small></div>';
+          g.style.display = "block";
+          g.innerHTML = '<div class="ph">📷<br><small style="font-size:.8rem">Foto kenangan akan muncul di sini.</small></div>';
           return;
         }
-        pi = pi % C.photos.length;
-        var f = document.createElement("div");
-        f.className = "pol";
-        var i = document.createElement("img");
-        i.alt = "Foto";
-        i.src = C.photos[pi];
-        f.appendChild(i);
-        var p = document.createElement("p");
-        p.textContent = pi + 1 + " / " + C.photos.length;
-        f.appendChild(p);
-        g.appendChild(f);
-      }
-      function pnav(n) {
-        if (!C.photos.length) return;
-        pi = (pi + n + C.photos.length) % C.photos.length;
-        pshow();
+        g.style.display = "";
+        C.photos.forEach(function (u, i) {
+          var w = mkPhoto(i);
+          w.style.transform = "rotate(" + (Math.random() * 8 - 4).toFixed(1) + "deg)";
+          w.style.cursor = "pointer";
+          w.onclick = function () {
+            var b = mkPhoto(i, 1);
+            $("bs").replaceWith(b);
+            b.id = "bs";
+            $("ov").classList.add("on");
+          };
+          g.appendChild(w);
+        });
       }
 
       /* ===== kata-kata untukku ===== */
